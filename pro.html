@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oussama Express</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Cairo', sans-serif;
+  margin: 0;
+  background: #0f172a;
+  color: white;
+}
+
+header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #f97316;
+}
+
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.hero h1 {
+  font-size: 36px;
+}
+
+.hero p {
+  color: #cbd5f5;
+}
+
+.btn {
+  background: #25D366;
+  padding: 12px 25px;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+  border-radius: 8px;
+}
+
+.section {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  width: 250px;
+}
+
+form {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 500px;
+  margin: auto;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: none;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🚴‍♂️ Oussama Express</div>
+</header>
+
+<section class="hero">
+<h1>توصيل سريع في مراكش ⚡</h1>
+<p>خدمة احترافية لنقل الطلبات بسرعة وأمان</p>
+<button class="btn" onclick="scrollToForm()">اطلب الآن</button>
+</section>
+
+<section class="section">
+<h2>لماذا نحن؟</h2>
+<div class="cards">
+<div class="card">⚡ توصيل سريع</div>
+<div class="card">📍 تتبع مباشر</div>
+<div class="card">💰 أسعار مناسبة</div>
+</div>
+</section>
+
+<section class="section">
+<h2>📦 اطلب الآن</h2>
+
+<form onsubmit="sendWhatsApp(); return false;">
+<input type="text" id="name" placeholder="الاسم" required>
+<input type="text" id="phone" placeholder="الهاتف" required>
+<input type="text" id="pickup" placeholder="مكان الاستلام" required>
+<input type="text" id="delivery" placeholder="مكان التسليم" required>
+<textarea id="details" placeholder="تفاصيل الطلب"></textarea>
+
+<button class="btn">إرسال عبر واتساب</button>
+</form>
+
+</section>
+
+<footer>
+© 2026 Oussama Express - Marrakech
+</footer>
+
+<script>
+function scrollToForm() {
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+function sendWhatsApp() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let pickup = document.getElementById("pickup").value;
+  let delivery = document.getElementById("delivery").value;
+  let details = document.getElementById("details").value;
+
+  let message = `🚴‍♂️ طلب جديد
+الاسم: ${name}
+الهاتف: ${phone}
+من: ${pickup}
+إلى: ${delivery}
+تفاصيل: ${details}`;
+
+  let url = "https://wa.me/212630933655?text=" + encodeURIComponent(message);
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
